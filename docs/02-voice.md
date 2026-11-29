@@ -22,9 +22,9 @@ The renderer times every shot from the length of its VO file, so the picture alw
 
 Before spending credits, render the whole episode with a free local voice to check timing and pacing: `code/everyone_vanished/scratch_vo.py` (Kokoro, `am_michael`). Use these for timing drafts only. The published voice is Eric. Chatterbox was tested on 26 Nov 2026 against Eric and **rejected by the owner** (wrong tone, weak emotion, poor pacing), so it is not a candidate for final narration.
 
-## Cheaper options being considered
+## Cheaper option: chosen 30 Nov 2026
 
-The owner asked for a cheaper but still realistic option. Candidates: Inworld TTS-2, Google Gemini Flash TTS, Cartesia, StepAudio, Qwen. Rejected: Chatterbox (owner listened, 26 Nov 2026). Hume Octave shut down on 13 Nov 2026. ElevenLabs Flash/Turbo are cheaper per character on paid plans, but the owner wanted more emotion than Flash gives. Do a blind A/B test with the owner before switching anything.
+The owner tested Inworld TTS-2 (rejected, "none of the voices sounded good"), Cartesia Sonic 3.6 (not chosen) and Google Gemini 3.8 Flash TTS against Eric. **Gemini, voice `Enceladus`, is the chosen cheaper voice**, at about 6-10x cheaper than Eric. How to use it: [docs/14-gemini-voice.md](14-gemini-voice.md). Rejected: Chatterbox (26 Nov), Inworld (29 Nov). Hume Octave shut down on 13 Nov 2026.
 
 ## Contenders checked 26 Nov 2026 (Artificial Analysis blind Speech Arena, Elo / $ per 1M characters)
 

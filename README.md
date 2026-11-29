@@ -25,6 +25,7 @@ Second-person "What If" survival and physics stories ("What if everyone on Earth
 | 11 | [docs/11-upgrade-goals.md](docs/11-upgrade-goals.md) | **What must be better next time** (sound effects, visuals) |
 | 12 | [docs/12-youtube-policy.md](docs/12-youtube-policy.md) | Monetisation and AI-content rules we design around |
 | 13 | [docs/13-history-and-lessons.md](docs/13-history-and-lessons.md) | What we tried, what got rejected and why |
+| 14 | [docs/14-gemini-voice.md](docs/14-gemini-voice.md) | Cheaper narrator: Gemini TTS voice Enceladus, script, prices, gotchas |
 
 ## Repo layout
 
