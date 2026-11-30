@@ -5,7 +5,8 @@ On 30 Nov 2026 the owner picked a **Google Gemini TTS** voice as the cheaper alt
 ## The standard
 
 - **Voice:** `Enceladus`, the owner's favourite of all 14 Gemini male voices. Runners-up the owner also liked: `Algieba` (smooth, but sounds a bit older) and `Alnilam`.
-- **Model:** `gemini-3.8-flash-tts`. `gemini-3.8-flash-lite-tts` has the same voices for about 30% less, but the delivery can differ slightly. The owner first heard Enceladus on Lite.
+- **Model:** `gemini-3.8-flash-tts` (the main model). The owner compared main and Lite with Enceladus on 30 Nov 2026 and **picked the main model**. Don't use `gemini-3.8-flash-lite-tts` for final narration.
+- **Honest status:** the owner still likes Eric (ElevenLabs) more. Gemini was chosen because it is much cheaper. If a channel starts earning, ask the owner whether to go back to Eric.
 - **Text:** **plain text only.** Do not add style directions such as "Say warmly:" or "Read as a narrator:". This model reads them **out loud** as part of the narration, and it refuses system instructions ("Developer instruction is not enabled for this model"). The model already picks up emotion from the words, and that emotion is why the owner chose Gemini.
 - **Output:** mono 16-bit WAV at **24 kHz**. That's lower than Eric's 44.1 kHz. It is fine for narration under music, but don't add EQ that boosts the top end.
 
