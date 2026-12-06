@@ -26,3 +26,10 @@ Short log of what was tried, so a new session doesn't repeat it.
 - Phone verification for the channel keeps failing (several carriers tried). Long video waits; Shorts go out meanwhile.
 - Unverified channel daily upload limit is about 10.
 - Telegram Markdown breaks on underscores in ids; escape them.
+
+## December 2026 (Thought Experiment channel)
+
+- **"Could You Land a Passenger Plane With Zero Experience?"** (11:54, released 2 Dec): first Gemini Enceladus video. AI-painted plates + ink figures, properly integrated (behind seats, contact shadows, right scale). Radio voices for the tower (Gemini Kore) and captain (Alnilam). Owner: maybe better than "Everyone Vanished". Lessons: abstract code-drawn diagrams were hard to understand, use painted real objects + simple motion; dark glass instead of white cards.
+- **Shorts switch (3 Dec):** the plane Shorts got 3,600+ views on day 1 while long videos got ~18 impressions. New strategy: long video, then 1-2 teaser Shorts that stop before the reveal (docs/07).
+- **Gemini's own plane video (Antigravity):** biggest complaint was text in boxes and icon diagrams instead of drawn objects (docs/17 rule 10).
+- **"What If You Woke Up 2cm Tall?"** (11:57, Private, 5-6 Dec): rejected looks: semi-photoreal 3D macro, flat painting style A, Blender MakeHuman (hands/cat looked toy-like), floating dust particles. Kept the plane-video look + ink figure. v1 feedback: "just images" = boring. v2/v3 added full-screen animated illustration scenes (fridge coils, cold floor, touch grid, bee, mineshaft, ant with sugar...) and plate effects (swinging lamp, steam, curtains, blinking cat eyes). Teaser Short: owner asked three times for louder music/SFX (v4 mix) and rejected the spoken channel plug.

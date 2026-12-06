@@ -1,5 +1,7 @@
 # 4. Sound effects and the final mix
 
+> **Update Dec 2026:** Placement and the mix are now done in `code/engine_v4/mix.py` (numpy, v4 levels). Library rules (CC0, never NC, never BBC) still apply; see also docs/00 section 7.
+
 ## The rule
 
 Use **real recorded sounds**, placed **frame-exactly** on the action, plus a quiet **ambience bed** for every scene. The owner finds typical "AI video" sound design annoying and recognisable: synthesized beeps, white-noise whooshes, the same pop on every word. **Do not generate SFX with numpy/sine waves** (the old `audio()` function in `ep02.py` did this; it is only a fallback).

@@ -1,5 +1,7 @@
 # 1. Format and story rules
 
+> **Update Dec 2026:** Shorts are now 1-2 teaser Shorts per video, not a Part 1-5 series (docs/07). Length 9-12 min. The complete current rules are in docs/17-owner-rules.md, which wins if anything here disagrees.
+
 ## Fixed rules (agreed with the owner)
 
 - **Language:** English.

@@ -1,5 +1,7 @@
 # 9. New episode: step by step
 
+> **Update Dec 2026:** This is the older workflow. Use **docs/16-current-pipeline-v4.md**.
+
 Owner checkpoints are marked **[OWNER]**. Everything else should run without them. Credit-spending steps are marked **[CREDITS]**.
 
 ## A. Topic and story (no credits)

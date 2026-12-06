@@ -1,30 +1,27 @@
-# 7. Shorts and the Part 1-5 series
+# 7. Shorts (teaser strategy, since 3 Dec 2026)
 
-The fastest route to the YouTube Partner Program is a Shorts-heavy cadence, so every long video becomes a **5-part series**. Views before YPP acceptance are never paid retroactively, so volume of good Shorts matters early.
+## Why it changed
 
-## Part series (current standard)
+The plane video's Shorts got 3,600+ views on day 1 (74% stayed to watch) while the long videos got ~18 impressions. Full-story Part 1-5 splits gave the story away for free. So from now on:
 
-`code/everyone_vanished/parts.py EPISODE.mp4 VO_DIR OUT_DIR` cuts the finished episode at planned cliffhanger shots:
+## The strategy
 
-```
-PARTS = [(part, first shot, last shot, cover shot, cover frame fraction), ...]
-```
+1. **Long video first** (uploaded Private; the owner publishes it).
+2. **1-2 teaser Shorts**, published 24-48 h after the long video. Each one (30-60 s, 9:16):
+   - sets up the scenario with the strongest images of the opening,
+   - **stops before the reveal on a cliffhanger**,
+   - ends on a **quiet dark end card** naming the full video by its **exact title**, in white text (not red).
+3. **No spoken plug** ("the full story is on my channel...") - the owner called it AI slop. No links either: links in Shorts can't be clicked or copied.
+4. Description of the Short: one hook line + `Full video on the channel: <exact title>` + 2-3 hashtags.
+5. Captions burned in, timed from faster-whisper word timestamps; music + SFX at the v4 mix levels (docs/03).
+6. The Shorts "Related video" link and pinned comments are locked/not in the API on this channel; the owner handles those by hand.
 
-For each part it makes:
-- a **16:9** version with a "PART N" label top-right (Instagram/TikTok, like the reference reels),
-- a **9:16** version: the full 16:9 frame over a blurred copy of itself, with **burned-in captions** timed from faster-whisper word timestamps,
-- a **9:16 cover** with a big "PART N",
-- a 2 s end card **"PART N+1 IS UP NEXT"**.
+Reference build: `code/engine_v4/short1.py` (teaser Short for "What If You Woke Up 2cm Tall?").
 
-Parts are 1-3 minutes. Each must end on an unanswered line. For YouTube Shorts we append a 0.5 s cover frame at the end (`series/yt_shorts/partN.mp4`) so the Shorts shelf shows the cover.
+## Teaser-only experiments
 
-Posting: the owner wanted **all five parts posted at once**, Part 5 first and Part 1 last so Part 1 sits on top of the channel. Captions for Instagram/TikTok: short, casual, funnel to the full video on YouTube.
+The owner also wants teaser Shorts for candidate topics (full script written first, only the opening ~45-60 s animated). Topics that perform become full videos that reuse that opening. Only do this when the owner asks.
 
-## Single teaser Shorts (older approach)
+## Old approach (do not use)
 
-`shorts.py` cuts standalone Shorts with a hook title. These were dropped for "Everyone Vanished" in favour of the series, but the code still works for one-off clips.
-
-## Where things go
-
-- **YouTube:** the long video + the 9:16 parts as Shorts. Don't upload the 16:9 parts as separate long videos (duplicate content).
-- **Instagram Reels / TikTok:** the 9:16 (or 16:9) parts with the cover.
+The Part 1-5 series (`code/everyone_vanished/parts.py`, `code/plane_landing/parts.py`) is kept for reference only.

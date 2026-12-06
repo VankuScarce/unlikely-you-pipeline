@@ -1,5 +1,7 @@
 # 10. ElevenLabs credit budget
 
+> **Update Dec 2026:** The plan is now **Starter (~43,000 credits/month, resets ~17th)**. Voice is Gemini (cheap), so credits go to images (190-275 each) and music (~15/s). Budget rule in docs/16.
+
 ## Where we are (26 Nov 2026)
 
 - Plan: **Creator**, **122,457 credits per month**, next reset **25 Dec 2026**.

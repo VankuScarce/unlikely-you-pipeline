@@ -1,5 +1,7 @@
 # 6. Titles, thumbnails and descriptions
 
+> **Update Dec 2026:** The channel is now **Thought Experiment** (@thoughtexperiment2) and custom thumbnails work. Current thumbnail rules: docs/17 G (white text in a red box or regular-red text, centred, never covering the subject, grown-up illustrated look, not horror, not Disney). Sources in descriptions by name only (no links yet).
+
 ## Titles
 
 - Pattern: **"What If ... Except You?"** / **"What If You ...?"**, second person, under ~60 characters.

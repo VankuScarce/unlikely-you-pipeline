@@ -1,5 +1,7 @@
 # 5. Visual style and the renderer
 
+> **Update Dec 2026:** The current look is the **v4 engine** (AI-painted plates + depth parallax + code-drawn ink figure + plate effects + animated illustration inserts): docs/16 and code/engine_v4/README.md. The code-drawn paper style below is the fallback when image generation is unavailable. Rules in docs/17 B (no dust particles, no text boxes, no white cards, never static stills).
+
 ## The look
 
 The owner liked the **"dynamic style test"** (a 27 s test clip from the pilot, `code/pilot/dynamic_test.py`) and every later video follows it:

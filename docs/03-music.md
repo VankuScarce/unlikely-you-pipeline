@@ -1,5 +1,7 @@
 # 3. Music
 
+> **Update Dec 2026:** Current levels are the **v4 mix**: music about 9 dB under the voice (RMS) with 6 dB ducking, SFX louder (+6 dB vs before); see `code/engine_v4/mix.py` and docs/17 D. The owner asked several times for louder music and SFX, but the voice must stay clear. A reusable cue library (31 cues with a mood list) is in the asset pack (docs/00 section 8).
+
 ## The rule
 
 **Music must be clearly audible and change mood with each story section.** In earlier versions the music sat ~18 dB under the voice and the owner could not hear it. Generic procedural/synth beds ("AI sound") are not allowed.

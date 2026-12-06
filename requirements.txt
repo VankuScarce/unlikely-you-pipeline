@@ -1,0 +1,8 @@
+numpy
+scipy
+opencv-python
+pycairo
+pillow
+soundfile
+onnxruntime
+faster-whisper

@@ -1,5 +1,7 @@
 # 2. Narrator voice
 
+> **Update Dec 2026:** The default narrator is now Gemini Enceladus with the studio step (docs/14). This ElevenLabs Eric doc is only for when the owner asks for Eric.
+
 ## The standard
 
 - **Voice:** ElevenLabs **"Eric"**, voice id `GllazL0Pu8NnMBPkxbGQ`.

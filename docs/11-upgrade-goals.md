@@ -1,5 +1,7 @@
 # 11. Upgrade goals for the next episode
 
+> **Update Dec 2026:** Many of these goals were reached in the v4 engine (docs/16). The latest owner feedback: still images with only camera moves are boring; use full-screen animated illustrations and animated details on every plate.
+
 The owner reviewed "Everyone Vanished Except You" and asked for two upgrades. **The next episode must clearly improve on both**, without changing the visual style.
 
 ## Goal 1: better sound effects, in quality and in choice

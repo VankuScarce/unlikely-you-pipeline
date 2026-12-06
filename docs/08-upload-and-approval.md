@@ -1,5 +1,7 @@
 # 8. Upload, approval and cross-posting
 
+> **Update Dec 2026:** The YouTube credential in n8n now points at **Thought Experiment** (@thoughtexperiment2); the workflow names still say "Unlikely You". Upload **Private only** with `tools/upload_private.py` (large upload + `/webhook/unlikelyyou-thumb` to set a thumbnail: multipart `videoId` + file field `thumb`). The owner schedules/publishes. Telegram approval is not used for agent runs.
+
 Everything goes through **n8n** at `https://n8n.cobaltsoft.eu` (the owner's instance). All upload webhooks require the header `x-upload-token`; the token is **not** in this repo. Read it from the workflow's webhook settings in n8n (via the n8n MCP `get_workflow_details`) or ask the owner.
 
 ## Workflows

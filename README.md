@@ -1,14 +1,24 @@
-# The Unlikely You: video pipeline handbook
+# Thought Experiment: video pipeline handbook
 
-This repo explains how we make videos for the YouTube channel **The Unlikely You** (@theunlikelyyou): animated, narrator-only "What If" stories where **you** are the main character. If you are an AI model starting in a new chat, read this page and then the docs in order. You should then be able to take a new topic from idea to finished long video, Shorts series, thumbnail and upload.
+This repo explains how we make videos for the YouTube channel **Thought Experiment** (@thoughtexperiment2, renamed from "The Unlikely You"): animated, narrator-only "What If" stories where **you** are the main character.
 
-> No API keys, tokens or passwords are stored here. Ask the owner for access to ElevenLabs, n8n and YouTube when you need them.
+**AI agents (Gemini in Antigravity, Claude, ...): start with [ANTIGRAVITY.md](ANTIGRAVITY.md).** It gives the reading order, the hard limits, and the kickoff prompt.
 
-## The channel in one paragraph
+> No API keys, tokens or passwords are stored here. Put them in `.env` (git-ignored, template `.env.example`).
 
-Second-person "What If" survival and physics stories ("What if everyone on Earth vanished except you?"), about 10 minutes long, told by one narrator voice (ElevenLabs "Eric"). The visuals are code-drawn 2D animation (Python + pycairo) with a moving virtual camera, fast transitions and kinetic text. Audience: teens and adults, never kids. The goal is views, retention and passive income with as little manual work as possible, while staying clearly original so YouTube's "inauthentic content" rules never hit the channel.
+## Newest docs (Dec 2026) - these win over the older ones
 
-## Read in this order
+| Doc | What it covers |
+|-----|----------------|
+| [docs/00-setup-and-access-checklist.md](docs/00-setup-and-access-checklist.md) | Every tool, key, model and website, with a test command and what to do if it fails. `python tools/check_access.py` |
+| [docs/16-current-pipeline-v4.md](docs/16-current-pipeline-v4.md) | **The current step-by-step build**, topic to Private upload, with the credit budget |
+| [docs/17-owner-rules.md](docs/17-owner-rules.md) | **Every rule the owner set**, as a checklist |
+| [docs/18-antigravity-kickoff-prompt.md](docs/18-antigravity-kickoff-prompt.md) | Ready-to-paste prompt for an overnight solo run |
+| [code/engine_v4/README.md](code/engine_v4/README.md) | The current render engine (painted plates + depth parallax + ink figure + effects + illustrations) |
+| [docs/14-gemini-voice.md](docs/14-gemini-voice.md) | Default narrator: Gemini Enceladus + studio step |
+| [docs/07-shorts-and-series.md](docs/07-shorts-and-series.md) | Teaser Shorts strategy |
+
+## Older docs (background; each starts with an update note)
 
 | # | Doc | What it covers |
 |---|-----|----------------|
@@ -26,42 +36,30 @@ Second-person "What If" survival and physics stories ("What if everyone on Earth
 | 12 | [docs/12-youtube-policy.md](docs/12-youtube-policy.md) | Monetisation and AI-content rules we design around |
 | 13 | [docs/13-history-and-lessons.md](docs/13-history-and-lessons.md) | What we tried, what got rejected and why |
 | 14 | [docs/14-gemini-voice.md](docs/14-gemini-voice.md) | Cheaper narrator: Gemini TTS voice Enceladus, script, prices, gotchas |
+| 15 | [docs/15-future-video-ideas.md](docs/15-future-video-ideas.md) | Future video ideas and shortlist |
 
 ## Repo layout
 
 ```
+ANTIGRAVITY.md        start here (agents)
+tools/                check_access.py, envload.py (.env loader), eleven_music.py, eleven_sfx.py,
+                      fetch_depth_model.py, upload_private.py (n8n, Private only)
 code/
-  pilot/              shared drawing library: style.py (palette, paper shapes, text, grain),
-                      dynamic_test.py (camera, shake, kinetic words, transitions, blur)
-  everyone_vanished/  full episode renderer for "Everyone Vanished Except You" (the reference episode)
-    ep02.py           timeline + compositor + transitions + video/audio entry points
-    shots.py          shot list: (id, section card, scene, params, narration)
-    scenes_v3.py      later scenes (exec'd inside ep02.py)
-    props.py, character.py   reusable props and the realistic adult "you"
-    sound_design.py   places CC0 SFX + ambience beds on the timeline
-    shorts.py, parts.py      vertical Shorts and the Part 1-5 series
-    tools/            VO splitting, loudness normalising, music score layout, final mix
-  characters/         six alternative "you" styles on one shared rig
-  branding/           avatar, banner and thumbnail renderers
-  sfx/fetch.py        builds a local CC0 sound library from Openverse
-episodes/
-  everyone_vanished/  final script, music cue list, launch metadata, series captions
-  pilot_5_star_wanted_script.md   the first pilot (older format, had a host)
-templates/            blank script and shot-list templates for a new episode
-samples/              small reference images (character sheet, thumbnail, logo)
+  engine_v4/          CURRENT engine (from "What If You Woke Up 2cm Tall?")
+  plane_landing/      "Could You Land a Passenger Plane...?" renderer; ep03.py has the ink figure used by engine_v4
+  characters/         rig.py + the six character styles
+  pilot/              shared drawing helpers (style.py, dynamic_test.py camera/kinetic type)
+  everyone_vanished/  older code-drawn renderer + tools/ (gemini_tts.py, studio_voice.py, lava_bwe.py, cap_pauses.py, ...)
+  branding/, sfx/     thumbnails/banner renderers, Openverse CC0 fetcher
+episodes/, templates/, samples/
+assets/               (git-ignored) unzip the owner's asset pack here: music cues + CC0 SFX
+models/               (git-ignored) Depth Anything V2 ONNX
 ```
 
-Big media (finished videos, voice files, music, backgrounds) is not in this repo. It lives in the owner's project files and on their PC under `C:\Users\VankuScarce\Videos`.
+Big media (videos, voice, plates, music) is not in this repo.
 
-## Tools you need
+## Status (6 Dec 2026)
 
-- Python 3.11+ with `pycairo`, `numpy`, `pillow`, `soundfile`, `faster-whisper` (word timestamps for captions)
-- `ffmpeg` (always encode AAC with `-aac_coder fast`, see the mix doc)
-- Font: Inter Display (Bold/Black)
-- ElevenLabs (voice, music, optional background paintings), n8n at n8n.cobaltsoft.eu (upload + Telegram approval)
-
-## Status (26 Nov 2026)
-
-- Channel: The Unlikely You, channel id `UC3kbMxX7usz33Oz6BhwPcaQ`. Phone verification is still failing, so custom thumbnails and outside links are blocked until it works.
-- Published/queued: "Everyone Vanished Except You" (10:39 long video waits for verification; the Part 1-5 series goes out as Shorts).
-- Next: the owner picks a new topic. Read [docs/11-upgrade-goals.md](docs/11-upgrade-goals.md) before starting; the next episode must sound and look better than the last.
+- Channel **Thought Experiment** (@thoughtexperiment2), custom thumbnails work; outside links in descriptions, Shorts "Related video" and A/B thumbnail tests are still locked.
+- Released: "Everyone Vanished Except You" (30 Nov), "Could You Land a Passenger Plane With Zero Experience?" (2 Dec). "What If You Woke Up 2cm Tall?" is uploaded Private (release date open).
+- Voice: Gemini Enceladus. Images/music: ElevenLabs Starter plan (~43k credits/month).
