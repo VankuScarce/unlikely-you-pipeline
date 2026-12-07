@@ -80,3 +80,4 @@ Use it as a checklist: before you render, and again before you deliver, go throu
 
 46. ElevenLabs is on the **Starter plan (~43,000 credits/month, resets ~17th)**. Image plates: 2K 275 credits, 1K 190 credits. Music ~15 credits/second. Read the credits left first (`tools/check_access.py`) and stay inside the budget in docs/16.
 47. Gemini TTS is cheap (a 10-minute video ~$0.30); retakes are fine.
+48. **Gemini first, ElevenLabs only where it is clearly better** (owner, 7 Dec 2026): images = Gemini image API, narration and every character voice = Gemini TTS, ElevenLabs only for music cues and sound effects that no free library has. Ask the owner before spending more than 2,000 ElevenLabs credits in one run. Table in docs/16 "Which tool does what".

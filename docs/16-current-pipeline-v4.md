@@ -4,6 +4,18 @@ This is the newest, best way we make a long video, from "Could You Land a Passen
 
 Before step 1, pass [00-setup-and-access-checklist.md](00-setup-and-access-checklist.md).
 
+## Which tool does what (owner rule, Dec 2026)
+
+| Job | Use | Why |
+|---|---|---|
+| Every image (plates, cutaways, thumbnail backgrounds) | Gemini image API, `tools/gemini_image.py` (flash 2K, `--pro` for hero shots) | Cheap, matches the plane-video look with the style refs |
+| Narrator | Gemini TTS `gemini-3.8-flash-tts`, voice **Enceladus**, plain text, then `studio_voice.py` | Owner's default voice |
+| Second characters | Another Gemini voice (e.g. **Algieba** for a friend, **Kore** for a radio/female voice) | Same quality, cents per line |
+| Music | Reuse library cues first; **Eleven Music** only for a missing mood | ElevenLabs is clearly better here |
+| Sound effects | Free libraries first (Openverse/Freesound CC0, the owner's downloads from the **free ElevenLabs sound library** - check its licence text first); ElevenLabs SFX generation only when nothing free fits | Saves credits |
+
+**Never use ElevenLabs for images or voice.** Ask the owner before spending more than 2,000 ElevenLabs credits in one run.
+
 ## Budget (decide before spending anything)
 
 Images are paid from the **Gemini prepaid balance** (about $4-4.50 per video: 26-34 plates + 6-8 illustration cutaways + 3-4 thumbnail backgrounds; flash 2K ~$0.10, pro 2K ~$0.134 for hero shots only). Narration is Gemini TTS (~$0.50). ElevenLabs credits are only for missing music moods and rare SFX: budget **min(14,000, credits_left - 5,000)**. AI plates are required (docs/00 section 4); never replace them with a code-drawn look.
