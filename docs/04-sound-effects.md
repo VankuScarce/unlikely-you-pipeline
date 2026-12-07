@@ -51,3 +51,7 @@ ffmpeg -i video.mp4 -i mix_st.wav -map 0:v -map 1:a -c:v copy -c:a aac -aac_code
 ```
 
 Edit the hard-coded stem paths at the top of `mix5.sh` for your machine.
+
+## Free ElevenLabs sound library (Dec 2026)
+
+ElevenLabs has a free, royalty-free sound effects library at elevenlabs.io/sound-effects (WAV/MP3). It needs a signed-in browser, so a cloud machine can't download it: the owner (or Antigravity with computer use) downloads a named list into one folder (`ep##_sfx/`, files renamed by the list) and copies the library FAQ's licence answer into `LICENCE.txt`. Check that text allows monetized YouTube before using any file. Prefer these over generating new SFX with credits. Example list: episode 6 `sfx_requests/elevenlabs_sfx_list.md` in the project files.
