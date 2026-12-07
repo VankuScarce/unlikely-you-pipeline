@@ -6,17 +6,17 @@ Before step 1, pass [00-setup-and-access-checklist.md](00-setup-and-access-check
 
 ## Budget (decide before spending anything)
 
-Read the ElevenLabs credits left (`python tools/check_access.py`). Budget for one video = **min(14,000, credits_left - 5,000)** credits. If that is under 6,000, use 1K plates only, reuse music only, fewer plates (18-22), and more code-drawn inserts.
+Images are paid from the **Gemini prepaid balance** (about $4-4.50 per video: 26-34 plates + 6-8 illustration cutaways + 3-4 thumbnail backgrounds; flash 2K ~$0.10, pro 2K ~$0.134 for hero shots only). Narration is Gemini TTS (~$0.50). ElevenLabs credits are only for missing music moods and rare SFX: budget **min(14,000, credits_left - 5,000)**. AI plates are required (docs/00 section 4); never replace them with a code-drawn look.
 
 | Item | Typical | Credits |
 |---|---|---|
-| Painted plates | 26-34 (hero shots 2K at 275, others 1K at 190) | 5,500-8,000 |
-| Illustration cutaways / green-screen sprites | 6-8 at 190-275 | 1,300-2,000 |
-| Thumbnail backgrounds | 3-4 | 800-1,100 |
+| Painted plates (Gemini image API, not credits) | 26-34, flash 2K, pro 2K for 4-6 hero shots | ~$3.50 |
+| Illustration cutaways / sprites (Gemini) | 6-8 | ~$0.80 |
+| Thumbnail backgrounds (Gemini pro 2K) | 3-4 | ~$0.50 |
 | New music cues | only missing moods, 0-4 x 40-60 s at ~15/s | 0-3,000 |
 | ElevenLabs SFX | only if no CC0 sound fits | 0-500 |
 
-Keep a running `credits_log.md` (item, credits, total). Never re-roll an image just because it's "a bit off": fix it in code (crop, relight, paint over) unless it breaks a rule.
+Keep a running `credits_log.md` (item, credits or $, total). Never re-roll an image just because it's "a bit off": fix it in code (crop, relight, paint over) unless it breaks a rule.
 
 ## 1. Story (no cost)
 
@@ -37,7 +37,7 @@ Keep a running `credits_log.md` (item, credits, total). Never re-roll an image j
 
 10. **Plan the shots first** (on paper, from the timeline): ~150-180 shots for 11 minutes, each anchored to a word. Group them by location: most videos need **8-12 locations x 2-4 camera views** = 26-34 plates. Plates are reused across shots with different camera framings, figures and effects.
 11. Write `plates/prompts.py` like `code/engine_v4/plates_examples/prompts_2cm_tall.py`: one **shared style prefix** (hand-painted 2D animated feature film background art, detailed, soft painterly shading, cinematic lighting, "No people, no characters, no text", wide horizontal composition) + **location kits** (same furniture/colours in every view of a room, so plates match) + one line per plate. Leave **open floor/space where the figure will stand**.
-12. Generate with the ElevenLabs Creative MCP (`creative_generate_image`, model `gpt-image-2.5-sunburst`, 16:9, 1K or 2K). Use one flow per video. Save as `long/plates/NAME.png`.
+12. Generate every plate with **`python tools/gemini_image.py long/plates/NAME.png "PROMPT" [--pro]`** (Gemini image API, plane-video style refs attached automatically; `--pro` only for hero shots). Look at each plate; re-roll only if it breaks a rule. If it fails with 402, stop and report (docs/00 section 4). Backup only: ElevenLabs Creative MCP `gpt-image-2.5-sunburst`. Never fall back to a code-drawn look.
 13. Depth maps: `python code/engine_v4/depth.py long/plates/NAME.png long/plates/NAME_depth.png` for every plate.
 14. Fact scenes: paint **full-frame cutaways** (e.g. "cutaway of a fridge showing the coils behind it") and **sprites on flat green** (an ant carrying sugar, a mouse) for keying, into `long/illus/`. Animate them in code (`illus2.py` pattern: flows, glows, shimmer, frost, breath, sprite motion, camera push).
 15. Animals or other characters that must move: paint them as separate green-screen sprites, or into the plate and animate parts in code (eyes glow/blink, tail sway, breathing), never as dissolving AI video.

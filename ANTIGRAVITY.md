@@ -10,7 +10,7 @@ You are making a complete video for the YouTube channel **Thought Experiment** (
 4. [code/engine_v4/README.md](code/engine_v4/README.md) - the render engine (copy it, rewrite `shots.py`/`mix.py` for your video).
 5. [docs/14-gemini-voice.md](docs/14-gemini-voice.md) - narration with Gemini Enceladus + the studio step.
 6. [docs/07-shorts-and-series.md](docs/07-shorts-and-series.md) - teaser Shorts.
-7. Background when you need it: docs/01 (story craft), docs/04 (SFX sources), docs/05 (character styles, code-drawn fallback look), docs/13 (what was rejected and why).
+7. Background when you need it: docs/01 (story craft), docs/04 (SFX sources), docs/05 (character styles; AI plates are required, see docs/00 section 4), docs/13 (what was rejected and why).
 
 ## The reference videos (what "good" looks like)
 

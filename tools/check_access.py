@@ -88,6 +88,17 @@ else:
                429: 'Quota: free tier is 10 requests/day. Turn on billing for the key\'s project or wait until tomorrow'}.get(st, 'Check the key and that generativelanguage.googleapis.com is reachable')
         rep('FAIL', 'Gemini TTS', f'HTTP {st} {msg}', fix)
 
+# 4b. Gemini images (painted plates) ---------------------------------------------------------------
+ik = os.environ.get('GEMINI_IMAGE_KEY') or gk
+if ik:
+    st, b = http('https://generativelanguage.googleapis.com/v1beta/models?pageSize=300', headers={'x-goog-api-key': ik})
+    names = [m['name'][7:] for m in json.loads(b).get('models', [])] if st == 200 else []
+    ok = 'gemini-3.1-flash-image' in names and 'gemini-3-pro-image' in names
+    rep('OK' if ok else 'FAIL', 'Gemini image models (plates)', f'HTTP {st}, image models: {[n for n in names if "image" in n]}',
+        'Plates are REQUIRED. If the TTS check above says 402 the same balance pays for images: owner must top up. Do NOT fall back to a coded look; see docs/00 section 4')
+    refs = [f for f in os.listdir(os.path.join(ROOT, 'style_refs')) if f.endswith('.jpg')] if os.path.isdir(os.path.join(ROOT, 'style_refs')) else []
+    rep('OK' if refs else 'FAIL', 'style_refs/ (plane-video look)', f'{len(refs)} refs', 'git pull the repo; style_refs/*.jpg must exist')
+
 # 5. ElevenLabs ------------------------------------------------------------------------------------
 ek = os.environ.get('ELEVENLABS_API_KEY')
 if not ek:

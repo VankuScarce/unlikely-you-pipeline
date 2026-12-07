@@ -42,29 +42,23 @@ Voice: `Enceladus`, model `gemini-3.8-flash-tts` (not Lite). Plain text only (do
 | SFX endpoint | `python tools/check_access.py --spend` | Same as above (Sound Effects permission). |
 | Credits | check script prints credits left and reset date | Starter plan: about 43,000 credits/month (resets around the 17th). Follow the budget rule in docs/16. |
 
-## 4. ElevenLabs Creative MCP (painted background plates, image edits)
+## 4. AI painted plates (REQUIRED, never skip)
 
-The painted plates are made with **`gpt-image-2.5-sunburst`** through the ElevenLabs Creative MCP server. It uses OAuth (the owner's ElevenLabs login), not the API key.
+Every long video needs 26-34 AI-painted background plates. **A video built without AI plates is a failed run**, even if everything else is perfect. The owner rejected the all-code look for new videos.
 
-Antigravity config (`~/.gemini/config/mcp_config.json`, or the workspace file `.agents/mcp_config.json`):
-
-```json
-{
-  "mcpServers": {
-    "elevencreative": { "serverUrl": "https://api.elevenlabs.io/v1/mcp-creative" }
-  }
-}
-```
-
-Then click **Authenticate** next to the server (Customizations > Installed > MCP Servers) and log in with the owner's ElevenLabs account.
+**Main path: the Gemini image API** (this is how "You're Immortal, But You Have to Go Back to 1 BC" was made). Plain HTTPS with the key in `.env`, no MCP, no login.
 
 | Item | Quick test | If it fails |
 |---|---|---|
-| MCP server connected | the tools `creative_generate_image`, `creative_get_model_guide`, `creative_get_flow` are listed | Add the config above and authenticate. If OAuth can't be completed without the owner, **do not stop**: use the fallback below. |
-| Image model | `creative_get_model_guide` for `gpt-image-2.5-sunburst`, then one 1K test plate (~190 credits) | If the model id changed, pick the closest GPT-image model. **Never** use Nano Banana / anime looks (owner rejected them). |
-| Downloading the result | the generation result gives a URL or asset; save it as PNG into `EP_DIR/long/plates/` | Hosts used for downloads must be reachable (they are ElevenLabs/CDN URLs). |
+| Key + models | `python tools/gemini_image.py --test` (free) | No key: put the AI Studio key of the project **with prepaid balance** in `.env` as `GEMINI_API_KEY` (or `GEMINI_IMAGE_KEY` for images only). |
+| One real plate | `python tools/gemini_image.py test_plate.png "a quiet kitchen at night, warm lamp light, no people" --size 1K` (~$0.07), then LOOK at it | 402 = prepaid balance empty -> **stop, write it in REPORT.md and tell the owner** (they top up at aistudio.google.com > Billing). 404 = model renamed -> pick the newest `*-flash-image` / `*-pro-image` from `--test`. |
+| Style | the test plate looks like `style_refs/plane_*.jpg` (hand-painted 2D feature-film background) | The tool attaches those refs automatically. Never generate plates without them (that gives the rejected anime / photoreal look). |
 
-**Fallback if the Creative MCP is unavailable:** build the video in the code-drawn style (pilot `dynamic_test.py` look + ep03 ink figure, docs/05) with no AI plates. The owner ranked "all code" as second choice for the plane video. Say this clearly in the report.
+Cost: flash 2K ~$0.10, pro 2K ~$0.134 per image. A full video is about $3.50-4.50 of images + about $0.50 of TTS. Log every image (the tool writes `gemini_cost_log.csv`).
+
+**Backup path: ElevenLabs Creative MCP** (`gpt-image-2.5-sunburst`, 1K 190 / 2K 275 credits). Only if the Gemini path fails with 402/403. Needs the MCP server in Antigravity (`~/.gemini/config/mcp_config.json`: `{"mcpServers": {"elevencreative": {"serverUrl": "https://api.elevenlabs.io/v1/mcp-creative"}}}`) and the owner clicking **Authenticate** once. Use the same STYLE text as `tools/gemini_image.py` and attach `style_refs/` images as references.
+
+**If BOTH fail: STOP.** Do not build a code-drawn video instead. Write REPORT.md with the exact error of each path and what the owner must do (top up / authenticate), and stop. You may still finish the script and narration before stopping, because those don't need images.
 
 ## 5. Depth Anything V2 (2.5D parallax depth maps)
 
